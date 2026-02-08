@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine Magic Game</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .heart {
+      font-size: 40px;
+      cursor: pointer;
+      position: absolute;
+      animation: float 2s infinite ease-in-out;
+    }
+
+    .message {
+      display: none;
+      font-size: 1.2rem;
+      margin-top: 15px;
+      color: #e63946;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>💘 Valentine Magic Game 💘</h2>
+    <p>Catch the heart to unlock the message!</p>
+    <div class="message" id="msg">
+      ✨ You are the magic my heart was waiting for da baby ma✨
+    </div>
+  </div>
+
+  <div class="heart" id="heart">❤️</div>
+
+  <script>
+    const heart = document.getElementById("heart");
+    const msg = document.getElementById("msg");
+
+    function moveHeart() {
+      heart.style.left = Math.random() * (window.innerWidth - 50) + "px";
+      heart.style.top = Math.random() * (window.innerHeight - 50) + "px";
+    }
+
+    heart.addEventListener("click", () => {
+      msg.style.display = "block";
+      heart.style.display = "none";
+    });
+
+    setInterval(moveHeart, 800);
+    moveHeart();
+  </script>
+
+</body>
+</html>
